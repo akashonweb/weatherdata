@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-slate-100">
+  <div class="bg-white p-8 rounded shadow w-full max-w-3xl text-center">
+    {% if user.is_authenticated %}
+      <h1 class="text-3xl font-bold mb-2">Welcome, {{ user.username }}!</h1>
+      <p class="mb-4">You are logged in. Explore station plotting and analysis tools from the dashboard.</p>
+      <a href="{% url 'logout' %}" class="bg-red-500 text-white px-4 py-2 rounded">Logout</a>
+    {% else %}
+      <h1 class="text-2xl font-bold mb-2">Welcome, Guest</h1>
+      <p>Please <a href="{% url 'login' %}" class="text-indigo-700">login</a>.</p>
+    {% endif %}
+  </div>
+</div>
+
+    {% if user.is_authenticated %}
+      <div class="mt-4">
+        <a href="{% url 'map_forecast' %}" class="bg-indigo-600 text-white px-4 py-2 rounded">Open Forecast Map</a>
+      </div>
+    {% endif %}
+    
+{% endblock %}
